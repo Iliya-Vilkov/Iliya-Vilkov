@@ -1,22 +1,24 @@
-# Ilia Vilkov — Python Developer
+# Iliya Vilkov — Python Backend Developer
 
 [![Python](https://img.shields.io/badge/Python-3.12+-blue.svg)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688.svg)](https://fastapi.tiangolo.com)
 [![Django](https://img.shields.io/badge/Django-6.x-green.svg)](https://djangoproject.com)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16+-blue.svg)](https://postgresql.org)
 [![Docker](https://img.shields.io/badge/Docker-✓-2496ED.svg)](https://docker.com)
-[![RabbitMQ](https://img.shields.io/badge/RabbitMQ-✓-FF6600.svg)](https://rabbitmq.com)
 [![Celery](https://img.shields.io/badge/Celery-5.x-37814A.svg)](https://docs.celeryq.dev)
+[![Redis](https://img.shields.io/badge/Redis-✓-DC382D.svg)](https://redis.io)
 
-Python Backend Developer with commercial experience in a product team and a production SaaS project.
+Python backend developer. I design REST APIs with Django and FastAPI and work with PostgreSQL, Celery, Redis and Docker.
 
 ## About
 
-- **Location**: Nizhny Novgorod, Russia (open to relocation: Moscow, Saint Petersburg)
+- **Location**: Nizhny Novgorod, Russia (open to relocation: Moscow, Saint Petersburg; open to remote)
 - **Email**: iliyavilkov@gmail.com
 - **Telegram**: [@EnotDD](https://t.me/EnotDD)
 - **LinkedIn**: [ilia-vilkov](https://www.linkedin.com/in/ilia-vilkov-52806a391/)
 - **Status**: Open to work — Python Backend Developer
+
+I am looking for a product team in a SaaS or IT company. Six years of managing business processes help me design APIs around real workflows.
 
 ## Tech Stack
 
@@ -25,102 +27,120 @@ Python Backend Developer with commercial experience in a product team and a prod
 | **Languages** | Python 3.12+ |
 | **Frameworks** | FastAPI, Django, Django REST Framework |
 | **DB & ORM** | PostgreSQL, SQLAlchemy, Alembic, Django ORM |
-| **Queues / Events** | RabbitMQ (aio-pika), Celery, Flower |
-| **Cache** | Redis |
-| **Auth** | JWT, Djoser |
-| **DevOps** | Docker, Docker Compose, Nginx, GitHub Actions (CI/CD) |
-| **Testing** | pytest, pytest-django, pytest-asyncio, unittest |
-| **Tools** | Git, Linux, Pydantic v2, Sentry, Loguru |
+| **Queues / Cache** | Celery, Redis, Flower |
+| **Search** | Elasticsearch, Qdrant |
+| **Auth** | JWT |
+| **DevOps** | Docker, Docker Compose, Nginx, CI/CD |
+| **Testing** | pytest |
+| **Tools** | Git, SQL, Sentry |
 
-## Projects
+## Work Experience
 
-### Equilic — SaaS Productivity Platform
+### Python Developer | [Gisline](https://gisline.tech) | June 2026 — Present
 
-Fullstack SaaS application with diary, tasks, finance and calendar modules. Designed architecture from scratch and brought to production-ready state.
+GISLINE is a platform for cadastral engineers: geometry checks for territorial zones and XML packages for Roskadastr.
+
+**Stack:** Python 3.12, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 16, Celery, Redis, Docker, nginx, S3 (Yandex Object Storage)
+
+- Moved accounts, roles and projects to PostgreSQL: models, Alembic migrations and repositories.
+- Implemented XML submission to Roskadastr: packages of hundreds of files, a zone decision card, neighbouring plots and land-use rules.
+- Set up Docker Compose for local and production environments: API, workers, beat, Flower, frontend behind nginx.
+- Moved geometry runs to Celery with separate queues for short and heavy jobs, so a long calculation does not block the API.
+- Parsed Rosreestr responses from protocol PDFs and error statements, so rejected zones return for a new decision.
+- Reduced submission history payload: admin history on production exceeded 700 MB and crashed the API at the 768 MB limit.
+- Moved source files and order output to Yandex Object Storage: archives download from the bucket by link.
+- Moved zone assembly to a server-side queue, so a run continues after the engineer closes the page.
+
+### Python Developer | [NotPIM](https://notpim.com/) | May 2026 — June 2026
+
+PIM system for product catalog management and product card enrichment. Worked in a team with GitLab, code review and Jira.
+
+**Stack:** Django, DRF, PostgreSQL, Elasticsearch, Qdrant, Redis, Celery, LangChain, OpenRouter, Docker, GitLab CI
+
+- Designed a unified search API over PostgreSQL, Elasticsearch, Qdrant and web sources.
+- Added semantic search on Qdrant and full-text search on Elasticsearch with reindexing.
+- Built product catalog quality control on Celery: issue model, analytics and quality sorting.
+- Automated product card enrichment: HTML cleanup, LLM extraction of attributes and write-back to the enrichment pipeline.
+
+### Python Developer | Equilic | June 2025 — May 2026
+
+SaaS productivity platform: diary, tasks, finance and calendar. Designed the architecture from scratch and brought the product to production.
 
 **Stack:** Django 6, DRF, PostgreSQL, Celery, Redis, Docker, pytest, Sentry
 
-**Key decisions:**
-- 26 Django models with GIN indexes (PostgreSQL full-text search) and DB-level constraints
-- 40+ REST endpoints with OpenAPI docs (drf-spectacular / Swagger UI)
-- Async tasks on Celery + Redis: reports, reminders with quiet hours, trial subscription management
-- Signal-driven cache invalidation: changes instantly flush Redis cache for the specific user
-- Billing: trial → active → past_due → cancelled with webhook handler and feature flags
-- 75 tests (pytest-django), CI with migration checks, Sentry in production
+- Designed 26 Django models with GIN indexes and DB-level constraints.
+- Implemented 40+ REST endpoints with OpenAPI docs (drf-spectacular).
+- Set up background jobs on Celery and Redis: daily reports, reminders and trial subscription management.
+- Built billing with trial, active, past_due and cancelled statuses, a webhook handler and feature flags; connected YooKassa and T-Bank.
+- Covered the product with tests at 80%, set up CI with migration checks and Sentry in production.
 
-**Links:** [Demo](http://77.91.84.94/) | Project is undergoing legal registration, preparing for release
+### Python Developer | [PRODUCTLAB](https://tablecrm.com) | October 2024 — June 2025
 
----
+TableCRM is a CRM for business process automation. Team of 16–18 engineers, Scrum.
 
-### BookingSeats — Cafe Seat Booking System (team project)
+**Stack:** FastAPI, PostgreSQL, AWS S3, Docker, pytest, Git
 
-Event-driven REST API for managing table reservations in cafes.
+- Developed and maintained a REST API on FastAPI in a microservice architecture.
+- Moved image uploads to AWS S3 and set up Docker Compose for local and production environments.
+- Took part in CI/CD, code review and pytest testing.
+- Connected bank and online cash register payments, so the CRM covered the full payment cycle.
+- Refactored the codebase: fixed FastAPI typing, added function descriptions and removed 1000+ linter errors.
+
+## Projects
+
+### WALLET — concurrent wallet API
+
+REST API for wallet balances with correct handling of concurrent operations.
+
+**Stack:** FastAPI, async SQLAlchemy, PostgreSQL, Alembic, Docker, pytest, GitHub Actions
+
+**Links:** [GitHub](https://github.com/Iliya-Vilkov/WALLET)
+
+### BookingSeats — cafe seat booking system (team project)
+
+Event-driven REST API for cafe table reservations. Team project at Yandex Practicum.
 
 **Stack:** FastAPI, PostgreSQL, SQLAlchemy, Alembic, RabbitMQ, Celery, Flower, Docker, JWT, Pydantic v2
 
-**Key decisions:**
-- Event-driven architecture: Outbox Pattern → RabbitMQ → Celery
-- REST API: cafes, tables, time slots, dishes, promotions, bookings, media
-- Outbox Pattern — reliable event delivery without loss on broker failure
-- Email notifications via Celery + task monitoring via Flower (basic auth)
-- End-to-end request tracing via correlation_id (X-Request-ID) from API to Celery
+- Outbox Pattern → RabbitMQ → Celery for reliable event delivery
+- REST API for cafes, tables, time slots, dishes, promotions, bookings and media
+- Email notifications via Celery and task monitoring via Flower
+- Request tracing with `correlation_id` (`X-Request-ID`) from API to Celery
 
-**Links:** [GitHub](https://github.com/Iliya-Vilkov/BOOKING_SEATS) | [API Docs](https://booking-seat.ru/docs)
+**Links:** [GitHub](https://github.com/Iliya-Vilkov/BOOKING_SEATS)
 
----
+### Foodgram — recipe social network
 
-### Foodgram — Recipe Social Network
-
-Full-featured backend with REST API, authentication, subscriptions, favourites, shopping list and tag filtering.
+Backend with REST API, authentication, subscriptions, favourites, shopping list and tag filtering.
 
 **Stack:** Python, Django, DRF, PostgreSQL, Docker, Nginx, GitHub Actions
 
-**Links:** [GitHub](https://github.com/Iliya-Vilkov/foodgram) | [Production](http://foodgrambest.sytes.net)
+**Links:** [GitHub](https://github.com/Iliya-Vilkov/foodgram)
 
----
+### MovieHub — movie exchange platform
 
-### MovieHub — Movie Exchange Platform
-
-Complex models: movies, genres, actors, ratings, comments. Favourites, subscriptions, watchlist, search by genres and actors.
+Movies, genres, actors, ratings and comments. Favourites, subscriptions, watchlist, search by genres and actors.
 
 **Stack:** Python, Django, DRF, PostgreSQL, Docker
 
 **Links:** [GitHub](https://github.com/Iliya-Vilkov/MovieHub)
 
----
-
-## Work Experience
-
-**Python Developer** | Equilic | November 2025 — Present
-- Designed SaaS platform from scratch: 26 Django models, 40+ REST endpoints, billing system
-- Celery + Redis: async tasks, signal-driven cache invalidation
-- 75 tests (pytest-django), CI with migration checks, Sentry in production
-- Docker Compose for local and production environments
-
-**Python Developer** | [PRODUCTLAB](https://tablecrm.com) | June 2025 — November 2025
-- REST API on FastAPI, payment integration with online cash register
-- Image uploads via AWS S3
-- Refactoring: fixed 1000+ linter errors, reduced technical debt
-- Team of 16–18 engineers, Scrum, code review, pytest
-
-**Python Developer** | Personal Projects | February 2023 — May 2025
-- Foodgram, MovieHub, BookingSeats (team project)
-
 ## Education
 
 - **2026** — Yandex Practicum, Python Developer (advanced level)
+- **2022** — IT Academy, Python Developer
 - **2019** — NSUEE, Bachelor's degree, Information Technologies and Communication Systems
-- **2018** — IT Academy, Python Developer
 
 ## Repositories
 
 | Project | Stack | Links |
 |---|---|---|
-| **Equilic** | Django, DRF, Celery, Redis, PostgreSQL | [Demo](http://77.91.84.94/) |
-| **BookingSeats** | FastAPI, RabbitMQ, Celery, SQLAlchemy | [GitHub](https://github.com/Iliya-Vilkov/BOOKING_SEATS) · [Docs](https://booking-seat.ru/docs) |
-| **Foodgram** | Django, DRF, Docker, Nginx, CI/CD | [GitHub](https://github.com/Iliya-Vilkov/foodgram) · [Demo](http://foodgrambest.sytes.net) |
+| **WALLET** | FastAPI, async SQLAlchemy, PostgreSQL, Docker | [GitHub](https://github.com/Iliya-Vilkov/WALLET) |
+| **BookingSeats** | FastAPI, RabbitMQ, Celery, SQLAlchemy | [GitHub](https://github.com/Iliya-Vilkov/BOOKING_SEATS) |
+| **Foodgram** | Django, DRF, Docker, Nginx, CI/CD | [GitHub](https://github.com/Iliya-Vilkov/foodgram) |
 | **MovieHub** | Django, DRF, PostgreSQL, Docker | [GitHub](https://github.com/Iliya-Vilkov/MovieHub) |
+| **events-aggregator** | Events Provider API aggregator | [GitHub](https://github.com/Iliya-Vilkov/events-aggregator) |
 
 ---
 
-**Last updated**: June 2026
+**Last updated**: December 2026
